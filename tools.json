@@ -1,0 +1,173 @@
+{
+  "tools": [
+    {
+      "cn": "自动剪辑",
+      "conclusion": "不用剪辑软件，一句话切视频、转竖屏、查声音大小。实测切30秒误差0毫秒，响度自查自修，0元。",
+      "issue": "第1期",
+      "name": "ffmpeg-skill",
+      "status": "tested",
+      "tags": [
+        "剪辑",
+        "视频",
+        "竖屏"
+      ],
+      "url": "https://github.com/kajisho5/ffmpeg-skill"
+    },
+    {
+      "cn": "中文技能包 · 查热点",
+      "conclusion": "一句话查全天AI热点，实测6秒出10条带来源，0元免注册。摘要须回原文核，商业用途须授权。",
+      "issue": "第2期",
+      "name": "khazix-skills",
+      "status": "tested",
+      "tags": [
+        "热点",
+        "选题",
+        "中文"
+      ],
+      "url": "https://github.com/KKKKhazix/khazix-skills"
+    },
+    {
+      "cn": "大牌设计说明书",
+      "conclusion": "134份大牌风格说明书，AI照表做页面不俗套。只学风格，别冒用商标字体。",
+      "issue": "第3期",
+      "name": "awesome-design-md",
+      "status": "tested",
+      "tags": [
+        "设计",
+        "页面",
+        "防AI味"
+      ],
+      "url": "https://github.com/VoltAgent/awesome-design-md"
+    },
+    {
+      "cn": "310条技能库",
+      "conclusion": "310条现成套路，只挑1条套自己的题材。战斗手感那条测过11项全过，别整包乱装。",
+      "issue": "第4期",
+      "name": "MengTo/Skills",
+      "status": "tested",
+      "tags": [
+        "游戏",
+        "落地页",
+        "手感"
+      ],
+      "url": "https://github.com/MengTo/Skills"
+    },
+    {
+      "cn": "中文写作",
+      "conclusion": "同一想法按公众号/小红书调性成稿，去AI味。",
+      "issue": "库内已验证",
+      "name": "mr-li-writer",
+      "status": "tested",
+      "tags": [
+        "写作",
+        "公众号",
+        "去AI味"
+      ],
+      "url": "https://github.com/NocodeMrLi/mr-li-writer-skill"
+    },
+    {
+      "cn": "给AI立规矩",
+      "conclusion": "让AI先问清需求再写代码，少返工。大任务先它确认需求。",
+      "issue": "库内已验证",
+      "name": "superpowers",
+      "status": "tested",
+      "tags": [
+        "编程",
+        "规矩",
+        "少返工"
+      ],
+      "url": "https://github.com/obra/superpowers"
+    },
+    {
+      "cn": "让AI少写废代码",
+      "conclusion": "点名才触发，小改动最顺手。",
+      "issue": "库内已验证",
+      "name": "ponytail",
+      "status": "tested",
+      "tags": [
+        "编程",
+        "简洁"
+      ],
+      "url": "https://github.com/DietrichGebert/ponytail"
+    },
+    {
+      "cn": "查界面俗套",
+      "conclusion": "做页面怕AI味，先过它一遍查俗套。",
+      "issue": "库内已验证",
+      "name": "impeccable",
+      "status": "tested",
+      "tags": [
+        "设计",
+        "界面",
+        "防AI味"
+      ],
+      "url": "https://github.com/pbakaus/impeccable"
+    },
+    {
+      "cn": "拆参考视频",
+      "conclusion": "量镜头节奏卡点，学手法不抄素材。",
+      "issue": "库内已验证",
+      "name": "reav",
+      "status": "tested",
+      "tags": [
+        "视频",
+        "拆解",
+        "节奏"
+      ],
+      "url": "https://github.com/kunchenguid/reav"
+    },
+    {
+      "cn": "给AI装眼睛",
+      "conclusion": "抓小红书/B站真实评价和字幕。先用免登录渠道，登录渠道有账号风险。",
+      "issue": "排队真试",
+      "name": "Agent-Reach",
+      "status": "queue",
+      "tags": [
+        "抓取",
+        "评价",
+        "字幕"
+      ],
+      "url": "https://github.com/Panniantong/Agent-Reach"
+    },
+    {
+      "cn": "一句话出讲解视频",
+      "conclusion": "本地渲染不付视频模型费。我们试时代码没过安全检查，还没真跑，先别急着装。",
+      "issue": "排队真试",
+      "name": "explainer-video",
+      "status": "queue",
+      "tags": [
+        "视频",
+        "讲解",
+        "动画"
+      ],
+      "url": "https://github.com/doorlessai/explainer-video"
+    },
+    {
+      "cn": "操作录制变指南",
+      "conclusion": "录一遍电脑操作，自动变带截图的分步指南。截图分享前逐张检查。",
+      "issue": "排队真试",
+      "name": "mimik",
+      "status": "queue",
+      "tags": [
+        "教程",
+        "截图",
+        "指南"
+      ],
+      "url": "https://github.com/westpoint-io/mimik"
+    },
+    {
+      "cn": "离线语音转文字",
+      "conclusion": "完全离线语音转文字，声音不出电脑。中文准确率待实测。",
+      "issue": "排队真试",
+      "name": "Handy",
+      "status": "queue",
+      "tags": [
+        "语音",
+        "离线",
+        "转文字"
+      ],
+      "url": "https://github.com/cjpais/Handy"
+    }
+  ],
+  "updated": "2026-12-29"
+}
