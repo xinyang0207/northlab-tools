@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北境AI实验室 · 工具库</title>
+<meta name="description" content="北境AI实验室真试过的免费AI工具清单：已真试与排队真试，账本全摊开。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a1628;--bg2:#0f2140;--card:#132a4d;--line:#24406b;--text:#eef3fb;--muted:#a9bcd8;--orange:#ff8a2a;--green:#3ddc97;--amber:#ffc24d}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 320px,var(--bg) 100%);color:var(--text);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 8%,#fff9,transparent),radial-gradient(1px 1px at 78% 5%,#fff8,transparent),radial-gradient(1.5px 1.5px at 34% 16%,#fff7,transparent),radial-gradient(1px 1px at 90% 20%,#fff6,transparent),radial-gradient(1px 1px at 55% 11%,#fff8,transparent),radial-gradient(1.5px 1.5px at 22% 28%,#fff5,transparent)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 40px;position:relative}
+header{text-align:center;padding:18px 0 22px}
+.logo{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle at 72% 78%,#7a4a63 0%,#1c3a66 55%,#0d1f3c 100%);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo b{font-size:34px;line-height:1;letter-spacing:1px}
+.logo span{font-size:8px;letter-spacing:2.5px;color:var(--muted);border-top:2px solid var(--orange);padding-top:3px;margin-top:3px}
+h1{font-size:28px;letter-spacing:1px}
+.sub{color:var(--muted);margin-top:8px;font-size:15px;line-height:1.6}
+.how{margin:18px auto 0;max-width:560px;background:#ffffff10;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;line-height:1.7;color:var(--muted)}
+.how b{color:var(--orange)}
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px}
+#search{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;outline:none}
+#search:focus{border-color:var(--orange)}
+#search::placeholder{color:#7d93b5}
+.tabs{display:flex;gap:8px;margin-top:12px}
+.tab{flex:1;padding:10px 0;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:15px;cursor:pointer}
+.tab.on{background:var(--orange);border-color:var(--orange);color:#1a0e02;font-weight:700}
+.count{color:var(--muted);font-size:13px;margin:12px 2px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}h1{font-size:34px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:19px;word-break:break-word}
+.card .cn{color:var(--orange);font-size:14px;font-weight:600}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.tested{color:var(--green);border-color:#1f5c44}
+.badge.queue{color:var(--amber);border-color:#6b551f}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.75;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;color:#8fa8c9;background:#ffffff0d;padding:2px 8px;border-radius:6px}
+.open{display:block;text-align:center;padding:11px;border-radius:10px;background:var(--orange);color:#1a0e02;font-weight:700;text-decoration:none;font-size:15px}
+.open:active{opacity:.85}
+.empty{text-align:center;color:var(--muted);padding:48px 0;font-size:15px;line-height:1.8}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:13.5px;line-height:1.85;text-align:center}
+footer b{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo"><b>N</b><span>NORTHLAB</span></div>
+<h1>北境AI实验室 · 工具库</h1>
+<p class="sub">东北小哥一周真试3个免费AI工具，账本全摊开<br>好使直说，不好使也直说</p>
+<div class="how">📚 这页是公众号<b>「北境AI实验室」</b>的工具清单，随真试随更新。<br>没关注的，微信搜「北境AI实验室」，回复<b>「工具库」</b>就能回到这页。</div>
+</header>
+<div class="controls">
+<input id="search" type="search" placeholder="🔍 搜工具：剪辑 / 热点 / 设计 / 语音…" autocomplete="off">
+<div class="tabs">
+<button class="tab on" data-f="all">全部</button>
+<button class="tab" data-f="tested">✅ 已真试</button>
+<button class="tab" data-f="queue">⏳ 排队真试</button>
+</div>
+</div>
+<p class="count" id="count"></p>
+<main class="grid" id="grid"></main>
+<div class="empty" id="empty" hidden>没搜着这个 😅<br>换个词试试，或者去公众号回复「唠唠」告诉我们想试啥。</div>
+<footer>
+<p><b>⚠️ 免费不等于没代价</b>：装之前看清要不要账号、要不要付费key、能不能商用。</p>
+<p>标 ✅ 已真试的是我们亲自跑过、数字对得上的；⏳ 排队真试还没跑完，先收藏别急装。</p>
+<p id="updated"></p>
+<p>北境AI实验室 · 一周真试3个，试完一个更新一次</p>
+</footer>
+</div>
+<script>
+var FALLBACK={"tools": [{"cn": "自动剪辑", "conclusion": "不用剪辑软件，一句话切视频、转竖屏、查声音大小。实测切30秒误差0毫秒，响度自查自修，0元。", "issue": "第1期", "name": "ffmpeg-skill", "status": "tested", "tags": ["剪辑", "视频", "竖屏"], "url": "https://github.com/kajisho5/ffmpeg-skill"}, {"cn": "中文技能包 · 查热点", "conclusion": "一句话查全天AI热点，实测6秒出10条带来源，0元免注册。摘要须回原文核，商业用途须授权。", "issue": "第2期", "name": "khazix-skills", "status": "tested", "tags": ["热点", "选题", "中文"], "url": "https://github.com/KKKKhazix/khazix-skills"}, {"cn": "大牌设计说明书", "conclusion": "134份大牌风格说明书，AI照表做页面不俗套。只学风格，别冒用商标字体。", "issue": "第3期", "name": "awesome-design-md", "status": "tested", "tags": ["设计", "页面", "防AI味"], "url": "https://github.com/VoltAgent/awesome-design-md"}, {"cn": "310条技能库", "conclusion": "310条现成套路，只挑1条套自己的题材。战斗手感那条测过11项全过，别整包乱装。", "issue": "第4期", "name": "MengTo/Skills", "status": "tested", "tags": ["游戏", "落地页", "手感"], "url": "https://github.com/MengTo/Skills"}, {"cn": "中文写作", "conclusion": "同一想法按公众号/小红书调性成稿，去AI味。", "issue": "库内已验证", "name": "mr-li-writer", "status": "tested", "tags": ["写作", "公众号", "去AI味"], "url": "https://github.com/NocodeMrLi/mr-li-writer-skill"}, {"cn": "给AI立规矩", "conclusion": "让AI先问清需求再写代码，少返工。大任务先它确认需求。", "issue": "库内已验证", "name": "superpowers", "status": "tested", "tags": ["编程", "规矩", "少返工"], "url": "https://github.com/obra/superpowers"}, {"cn": "让AI少写废代码", "conclusion": "点名才触发，小改动最顺手。", "issue": "库内已验证", "name": "ponytail", "status": "tested", "tags": ["编程", "简洁"], "url": "https://github.com/DietrichGebert/ponytail"}, {"cn": "查界面俗套", "conclusion": "做页面怕AI味，先过它一遍查俗套。", "issue": "库内已验证", "name": "impeccable", "status": "tested", "tags": ["设计", "界面", "防AI味"], "url": "https://github.com/pbakaus/impeccable"}, {"cn": "拆参考视频", "conclusion": "量镜头节奏卡点，学手法不抄素材。", "issue": "库内已验证", "name": "reav", "status": "tested", "tags": ["视频", "拆解", "节奏"], "url": "https://github.com/kunchenguid/reav"}, {"cn": "给AI装眼睛", "conclusion": "抓小红书/B站真实评价和字幕。先用免登录渠道，登录渠道有账号风险。", "issue": "排队真试", "name": "Agent-Reach", "status": "queue", "tags": ["抓取", "评价", "字幕"], "url": "https://github.com/Panniantong/Agent-Reach"}, {"cn": "一句话出讲解视频", "conclusion": "本地渲染不付视频模型费。我们试时代码没过安全检查，还没真跑，先别急着装。", "issue": "排队真试", "name": "explainer-video", "status": "queue", "tags": ["视频", "讲解", "动画"], "url": "https://github.com/doorlessai/explainer-video"}, {"cn": "操作录制变指南", "conclusion": "录一遍电脑操作，自动变带截图的分步指南。截图分享前逐张检查。", "issue": "排队真试", "name": "mimik", "status": "queue", "tags": ["教程", "截图", "指南"], "url": "https://github.com/westpoint-io/mimik"}, {"cn": "离线语音转文字", "conclusion": "完全离线语音转文字，声音不出电脑。中文准确率待实测。", "issue": "排队真试", "name": "Handy", "status": "queue", "tags": ["语音", "离线", "转文字"], "url": "https://github.com/cjpais/Handy"}], "updated": "2026-12-29"};
+var state={tools:[],filter:"all",q:""};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function render(){
+ var list=state.tools.filter(function(t){
+  if(state.filter!=="all"&&t.status!==state.filter)return false;
+  if(!state.q)return true;
+  var hay=(t.name+" "+t.cn+" "+t.conclusion+" "+(t.tags||[]).join(" ")).toLowerCase();
+  return hay.indexOf(state.q.toLowerCase())>=0;
+ });
+ document.getElementById("count").textContent="共 "+list.length+" 个工具";
+ document.getElementById("empty").hidden=list.length>0;
+ document.getElementById("grid").innerHTML=list.map(function(t){
+  var st=t.status==="tested"?'<span class="badge tested">✅ 已真试</span>':'<span class="badge queue">⏳ 排队真试</span>';
+  var tags=(t.tags||[]).map(function(x){return '<span class="tag">'+esc(x)+"</span>"}).join("");
+  return '<article class="card"><div><h2>'+esc(t.name)+'</h2><div class="cn">'+esc(t.cn)+'</div></div>'
+   +'<div class="badges">'+st+'<span class="badge">'+esc(t.issue)+'</span></div>'
+   +"<p>"+esc(t.conclusion)+"</p>"
+   +'<div class="tags">'+tags+"</div>"
+   +'<a class="open" href="'+esc(t.url)+'" target="_blank" rel="noopener">打开工具地址 →</a></article>';
+ }).join("");
+}
+function apply(data){
+ state.tools=(data&&data.tools)||[];
+ if(data&&data.updated)document.getElementById("updated").textContent="清单更新于 "+data.updated;
+ render();
+}
+document.querySelectorAll(".tab").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+  b.classList.add("on");state.filter=b.dataset.f;render();
+ });
+});
+document.getElementById("search").addEventListener("input",function(e){state.q=e.target.value.trim();render()});
+apply(FALLBACK);
+fetch("tools.json?t="+Date.now(),{cache:"no-store"}).then(function(r){
+ if(!r.ok)throw new Error(r.status);return r.json();
+}).then(apply).catch(function(){/* 保持内嵌兜底数据 */});
+</script>
+</body>
+</html>
